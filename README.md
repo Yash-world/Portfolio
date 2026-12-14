@@ -20,5 +20,4 @@ Open `index.html` in a browser, or run a simple local server:
 `python -m http.server 8000`
 Then visit `http://localhost:8000`.
 
-## Deploy to GitHub Pages
-Deploy the `yash-cyber-portfolio` folder. No build step is required.
+

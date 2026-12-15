@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yash Pratap Singh — Computer Science student focused on SOC operations, blue-team security, detection engineering and phishing detection.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yash Pratap Singh | Cybersecurity Portfolio">
+  <meta property="og:description" content="SOC operations, blue-team security, SentinelSOC and PhishSense projects.">
+  <meta property="og:image" content="assets/profile.jpg">
+  <meta property="og:url" content="https://Yash-world.github.io/yash-cyber-portfolio/">
+  <title>Yash Pratap Singh | Cybersecurity Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="name" href="#home">Yash Pratap Singh</a>
+      <div class="links">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a>
+        <button class="theme" type="button">Dark</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" id="home">
+      <div>
+        <p class="kicker">SOC analyst, in training</p>
+        <h1>Yash Pratap <em>Singh</em></h1>
+        <p class="lede">I’m a third-year Computer Science student focused on SOC operations and blue-team security. I build tools for threat detection, alert triage and phishing analysis.</p>
+        <p class="inline-links">
+          <a href="#projects">Projects</a>
+          <a href="https://github.com/Yash-world" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/yash-pratap-singh-749717428/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:yashpratap782874@gmail.com">Email</a>
+        </p>
+        <p class="avail">Satna, Madhya Pradesh · Open to SOC Analyst (L1) roles and blue-team internships</p>
+      </div>
+      <img class="portrait" src="assets/profile.jpg" alt="Portrait of Yash Pratap Singh" width="450" height="450" fetchpriority="high">
+    </section>
+
+    <section class="wrap block" id="about">
+      <h2>About</h2>
+      <div class="two">
+        <div class="prose">
+          <p>I’m a third-year B.Tech Computer Science and Engineering student at AKS University, focused on SOC operations and blue-team security. I’ve built SentinelSOC, a SIEM-style SOC simulator with MITRE ATT&amp;CK-mapped detections and incident ticketing, and PhishSense, an ML-based phishing detector.</p>
+          <p>My work centres on log analysis, alert triage, threat detection and IOC enrichment: turning security events into useful signals for investigation.</p>
+          <p class="small-head">Currently focused on</p>
+          <ul class="plain">
+            <li>Alert triage and security log analysis</li>
+            <li>Detection rules and event correlation</li>
+            <li>IOC analysis and threat-intelligence enrichment</li>
+            <li>Phishing analysis and false-positive reduction</li>
+          </ul>
+        </div>
+        <dl class="facts">
+          <div><dt>Education</dt><dd>B.Tech, Computer Science</dd></div>
+          <div><dt>University</dt><dd>AKS University</dd></div>
+          <div><dt>Location</dt><dd>Satna, Madhya Pradesh</dd></div>
+          <div><dt>CGPA</dt><dd>8.5 / 10</dd></div>
+          <div><dt>Graduation</dt><dd>Expected Jul 2028</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap block" id="projects">
+      <h2>Projects</h2>
+
+      <article class="project" id="sentinelsoc">
+        <header>
+          <p class="meta">Aug – Oct 2026</p>
+          <h3>SentinelSOC</h3>
+          <p class="sub">A security operations center simulator</p>
+        </header>
+        <div class="body">
+          <p>A SIEM-style SOC simulator that ingests, normalizes and enriches Windows and Linux security events, then applies mapped detections, correlation and incident ticketing.</p>
+          <p class="stack">Python · Flask · SQLite · MITRE ATT&amp;CK · REST API</p>
+          <dl class="nums">
+            <div><dt>35+</dt><dd>detection rules</dd></div>
+            <div><dt>20+</dt><dd>ATT&amp;CK techniques mapped</dd></div>
+            <div><dt>49</dt><dd>pytest tests</dd></div>
+            <div><dt>5 min</dt><dd>alert fingerprinting window</dd></div>
+          </dl>
+          <p class="small-head">How an event becomes an incident</p>
+          <ol class="flow"><li>Log collectors</li><li>Ingest API</li><li>Normalization</li><li>IOC / threat-intel enrichment</li><li>Detection &amp; correlation</li><li>Incident ticketing</li><li>Analyst dashboard</li></ol>
+          <ul class="plain dash">
+            <li>Linux and Windows log collectors with a token-authenticated <code>/api/ingest</code> API and rate limiting.</li>
+            <li>Correlation for brute-force activity (5+ failed logins in 5 min), login after brute force and port scans.</li>
+            <li>IOC extraction for IPs, domains, URLs, emails and hashes, with threat-intelligence enrichment that raises severity.</li>
+            <li>P1–P4 ticket priorities, status tracking, PDF/CSV reports and an analyst dashboard; session auth, CSRF protection and hashed tokens.</li>
+          </ul>
+          <details><summary>Challenges and learnings</summary><p>Project work included normalizing Windows and Linux events, correlating brute-force and port-scan activity, reducing duplicate alerts with 5-minute fingerprinting, enriching extracted IOCs, and protecting the application with session authentication, CSRF protection and hashed tokens. Core logic was validated with 49 pytest tests.</p></details>
+          <p class="inline-links"><a href="https://sentinelsoc-52qw.onrender.com" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/Yash-world/SentinelSOC" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p>
+        </div>
+      </article>
+
+      <article class="project" id="phishsense">
+        <header>
+          <p class="meta">Mar – Jun 2026</p>
+          <h3>PhishSense</h3>
+          <p class="sub">Multi-channel phishing detection</p>
+        </header>
+        <div class="body">
+          <p>A Flask application that scores URLs, emails and SMS for phishing by combining machine learning with a rule engine, and explains each verdict with its top five reasons.</p>
+          <p class="stack">Python · Flask · Scikit-learn · Tesseract OCR</p>
+          <dl class="nums">
+            <div><dt>98.63%</dt><dd>URL model accuracy</dd></div>
+            <div><dt>0.9967</dt><dd>URL ROC-AUC</dd></div>
+            <div><dt>99.8%</dt><dd>email accuracy</dd></div>
+            <div><dt>97.69%</dt><dd>SMS accuracy</dd></div>
+          </dl>
+          <ul class="plain dash">
+            <li>Calibrated Random Forest trained on 36 URL features, using a domain-grouped split and 42,069 held-out URLs.</li>
+            <li>TF-IDF + Logistic Regression classifiers for email and 3-class SMS detection.</li>
+            <li>India-specific KYC, UPI and OTP-sharing scam rules, plus URL checks for IP hosts, punycode, typosquatting and brand impersonation.</li>
+            <li>Trusted-domain handling to reduce false positives, Tesseract OCR for screenshots and 12 pytest tests.</li>
+          </ul>
+          <details><summary>Challenges and learnings</summary><p>The project combined URL, email and SMS classification with rule-based checks, used a domain-grouped split for URL evaluation, and added trusted-domain handling to reduce false positives. It also extended analysis to screenshots using Tesseract OCR and included explanations through the top five reasons for each verdict.</p></details>
+          <p class="inline-links"><a href="https://github.com/Yash-world/PHISH_SENSE" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap block" id="skills">
+      <h2>Skills</h2>
+      <dl class="rows">
+        <div><dt>SOC operations</dt><dd>Alert triage, log analysis, event correlation, detection rules (brute-force, port-scan), IOC analysis, threat-intelligence enrichment, incident ticketing, phishing analysis, false-positive reduction</dd></div>
+        <div><dt>Frameworks</dt><dd>MITRE ATT&amp;CK, Incident Response Lifecycle</dd></div>
+        <div><dt>Security tools</dt><dd>Wireshark, Nmap, VirusTotal, AbuseIPDB, Windows Event Viewer, Linux CLI</dd></div>
+        <div><dt>Identity &amp; access</dt><dd>IAM fundamentals, access control design, IAM strategy assessment</dd></div>
+        <div><dt>Networking</dt><dd>TCP/IP, DNS, HTTP/S, packet analysis, network scanning</dd></div>
+        <div><dt>Programming</dt><dd>Python, PowerShell (basics)</dd></div>
+        <div><dt>Application security</dt><dd>OWASP Top 10 (fundamentals)</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap block" id="background">
+      <h2>Education &amp; certifications</h2>
+      <dl class="rows">
+        <div><dt>Aug 2024 – Jul 2028<br>(expected)</dt><dd><strong>B.Tech in Computer Science and Engineering</strong><br>AKS University, Satna, Madhya Pradesh. CGPA 8.5 / 10</dd></div>
+        <div><dt>Dec 2026</dt><dd><strong>Cybersecurity Analyst Job Simulation (IAM)</strong><br>Tata, via Forage</dd></div>
+        <div><dt>Jul – Sep 2026</dt><dd><strong>Introduction to Operating Systems (Elite)</strong><br>NPTEL, IIT Madras</dd></div>
+        <div><dt>Nov 2025</dt><dd><strong>Networking Basics</strong><br>Cisco Networking Academy</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap block" id="contact">
+      <h2>Contact</h2>
+      <p class="lede">Open to SOC Analyst (L1) roles, blue-team internships and entry-level opportunities.</p>
+      <p class="mail"><a href="mailto:yashpratap782874@gmail.com">yashpratap782874@gmail.com</a></p>
+      <p class="inline-links"><a href="https://www.linkedin.com/in/yash-pratap-singh-749717428/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Yash-world" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap foot"><span>© 2026 Yash Pratap Singh</span><a href="#home">Back to top</a></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
